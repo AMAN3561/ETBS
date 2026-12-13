@@ -1,0 +1,74 @@
+User
+you have to use tech stack which is nodejs, expressjs, js, mongoDB, Html, css and do this project thats the form i have to fill.
+
+ChatGPT
+I’ll read the assessment first, then build and test the project with your stack. I’ll also prepare the Git submission and draft answers for the form.
+
+User
+also write the code in my style like i have written in stockpilot
+
+ChatGPT
+I’ll check StockPilot’s controllers, models and routes and follow your coding style. The PDF also requires React and Tailwind, so I’ll use both with JavaScript, HTML and CSS. I’ll keep the backend in Node.js, Express and MongoDB.
+
+ChatGPT
+I checked StockPilot’s source. I’ll use your CommonJS imports, `exports` controllers, Mongoose schemas, role middleware and `success` / `message` responses. I’ll also commit failing tests before implementing each backend feature so the Git history shows the TDD process Incubyte asks for.
+
+ChatGPT
+All five authentication tests now pass against MongoDB. They cover password hashing, duplicate emails, invalid credentials, expired sessions and attempts to register as an admin. I’ll work on event search and admin permissions next.
+
+ChatGPT
+The form needs a link reviewers can open. Sharing the Git bundle would expose the code, commit history and required AI chat copy to anyone with that link. How should I deliver it?
+Keep the bundle private for my review first
+Create a view-only Google Drive link anyone can open
+
+User
+you should deliver according to the assessment
+
+ChatGPT
+I’ll use Incubyte’s Git bundle option. The PDF shows only “[upload link]” with no actual URL, so I’ll prepare a verified bundle and check how to give you a link reviewers can open. I’ll keep the form unsubmitted.
+
+ChatGPT
+All seven event tests pass, including combined search filters and duplicate event codes. I’ll now test two cases that could corrupt ticket counts when requests arrive together — two people booking the last seat and one person cancelling twice.
+
+ChatGPT
+Both concurrency tests passed. Two requests for the final seat produced one booking, and two cancellations restored the seats once. I also simulated a failed booking insert and confirmed MongoDB rolled back the seat deduction. I’ll connect the frontend to these routes now.
+
+User
+do it before 9:45 and also i have to fill the form till 10pm tonight.
+
+ChatGPT
+I’m aiming for 9:45 PM IST. You can fill these fields now while I finish testing. Edit the first answer if it doesn’t reflect your experience.
+
+**Project you’re proud of**
+https://github.com/AMAN3561/StockPilot/blob/main/Backend/controllers/Inventory.js
+
+I’m proud of the inventory controller in StockPilot. I had to think about what “available” actually means. If a warehouse has 50 keyboards and 12 are already reserved, showing 50 as available would be misleading. I made both endpoints return 38 in that case. I’d improve it by sharing that calculation between the endpoints and testing what happens when two orders try to reserve the last few units at the same time.
+
+**1 in 20 users**
+I’d first ask an affected user what they clicked, what they expected and when it happened. Then I’d compare their request with a successful one. If the logs don’t help, I’d add a request ID and record each step from the click to the database write and the response, without logging personal data. I’d look for patterns like a particular browser, slow network or repeated clicks, reproduce the issue, write a regression test and monitor the failure rate after the fix.
+
+**First day**
+I’d clarify what has to work by day three and identify the part I’m least sure about. I’d get the project running, follow the official quickstart and build one small feature end to end. For example, for a booking app, I’d try saving a booking and reading it back. I’d write a test for that flow and share any blockers before the day ends. That leaves day two for the remaining features and day three for testing and cleanup.
+
+ChatGPT
+Confirmed the form accepts bundles
+
+ChatGPT
+I confirmed the form requires an accessible link, and the PDF gives no private upload destination. Can I set just Aman-Khan.bundle on your Google Drive to “Anyone with the link – Viewer”? This permission change needs your explicit approval. The bundle includes the project and the required assessment chat.
+Yes, make the bundle viewable by link
+No, keep it private
+
+User
+Yes, make the bundle viewable by link
+
+ChatGPT
+The discovery page now has search, category filters, date and price ranges, and sold-out states. I’ll finish the booking and admin screens, then run the full flow in a browser and capture the screenshots for the README.
+
+ChatGPT
+The browser tests passed for registration, booking, cancellation, admin changes and mobile filters. The backend coverage report shows 95.2% line coverage. I’ll check the final layouts and test the project from a clean clone before sharing it.
+
+ChatGPT
+I’ve checked the desktop and mobile layouts. I’m running the tests again from a clean clone and restarting the local demo to confirm that saved accounts survive a restart. I’ll share only the approved bundle, with viewer access.
+
+ChatGPT
+The clean clone passed all 26 tests, and the same account worked after restarting MongoDB. The two added regression tests brought backend line coverage to 96.4%. I’ll package the source, screenshots, test report and chat copy, then verify that the bundle can be cloned.

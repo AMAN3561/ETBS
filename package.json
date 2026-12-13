@@ -1,0 +1,39 @@
+{
+  "name": "encore-ticket-booking",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "start": "node Backend/index.js",
+    "dev": "node --watch Backend/index.js",
+    "client": "vite --config vite.config.mjs",
+    "build": "vite build --config vite.config.mjs",
+    "seed": "node Backend/seed.js",
+    "test": "node --test --test-concurrency=1 Backend/test/*.test.js",
+    "coverage": "node --test --test-concurrency=1 --experimental-test-coverage --test-coverage-include='Backend/{controllers,middlewares,models,routes,utils,config}/*.js' --test-coverage-include='Backend/app.js' Backend/test/*.test.js",
+    "demo": "npm run build && node Backend/demo.js",
+    "e2e": "npm run build && playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.4.2",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^1.91.0",
+    "mongoose": "^9.13.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^5.2.0",
+    "mongodb-memory-server-core": "^10.4.3",
+    "supertest": "^7.3.2",
+    "tailwindcss": "^4.3.5",
+    "vite": "^7.3.8"
+  }
+}
