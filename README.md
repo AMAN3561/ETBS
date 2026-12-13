@@ -151,13 +151,13 @@ See the [test report](docs/test-report.md) for the measured results. The history
 
 ## My AI Usage
 
-I used ChatGPT (OpenAI Codex) to understand how the booking logic works, debug setup issues and test the app. I chose Node.js, Express and MongoDB and asked ChatGPT to follow the way I organise controllers, routes and models in my StockPilot project. I also used it to generate the backend and React frontend code, write and run the tests, and prepare the documentation.
+I used ChatGPT as a coding assistant throughout this project. I chose the technology stack and followed the coding structure of my previous project, StockPilot.
 
-When I first ran Encore on my Mac, Node couldn’t find `dotenv` and the terminal showed `vite: command not found`. I shared both errors with ChatGPT. It helped me trace them to missing dependencies and explained why I needed to install the development packages as well. I then ran the project locally and checked it in my browser.
+I used AI assistance for boilerplate, implementing booking logic, frontend development, debugging and writing test cases. It also helped me understand MongoDB transactions, concurrent bookings and rollback mechanisms.
 
-The [booking tests](Backend/test/bookings.test.js) helped me understand two different problems. When two people try to book the last seat, the database checks availability and deducts the seat in one operation. If saving the booking fails after that, the transaction puts the seat back. Seeing both cases tested made the reason for each step clearer to me.
+I personally ran the application locally, resolved setup issues with AI assistance and checked the functionality in my browser.
 
-The [prompts folder](prompts/) contains the conversation through packaging and the original attachments. The [Git bundle](https://drive.google.com/file/d/1jMpbBRy42_xoj_7Fa_nRGRlutz8uCTCJ/view?usp=sharing) preserves the original development commits with AI co-author credits.
+The biggest learning for me was understanding how to maintain data consistency when multiple users attempt to book the same seats simultaneously.
 
 ## Scope
 
