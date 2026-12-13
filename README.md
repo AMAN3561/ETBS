@@ -151,11 +151,13 @@ See the [test report](docs/test-report.md) for the measured results. The history
 
 ## My AI Usage
 
-I used ChatGPT (OpenAI Codex) throughout this assessment. I supplied the brief, chose Node.js, Express, JavaScript and MongoDB, and asked it to follow the controller, route and Mongoose conventions of my StockPilot project. The assessment also required React and Tailwind, so the frontend uses both.
+I used ChatGPT (OpenAI Codex) to understand how the booking logic works, debug setup issues and test the app. I chose Node.js, Express and MongoDB and asked ChatGPT to follow the way I organise controllers, routes and models in my StockPilot project. I also used it to generate the backend and React frontend code, write and run the tests, and prepare the documentation.
 
-ChatGPT generated the tests and implementation, ran the suites, diagnosed setup issues, reviewed screenshots and prepared the commits and documentation. It also helped draft application responses. The code was written for this kata. StockPilot was a style reference. Each assisted commit carries a ChatGPT co-author trailer. The conversation is in [prompts/](prompts/) as a manual copy of the visible exchange through packaging, with the original input attachments.
+When I first ran Encore on my Mac, Node couldn’t find `dotenv` and the terminal showed `vite: command not found`. I shared both errors with ChatGPT. It helped me trace them to missing dependencies and explained why I needed to install the development packages as well. I then ran the project locally and checked it in my browser.
 
-The most useful part of the workflow was turning “do not oversell” into a reproducible test. Two simultaneous requests compete for one remaining seat, and a separate test forces an insert failure after the seat update. Seeing both results makes it easier to explain why a transaction and a guarded update are both needed. A passing suite still leaves review work. In particular, retrying a booking after a lost network response can create another order if seats remain. An idempotency key would address that case.
+The [booking tests](Backend/test/bookings.test.js) helped me understand two different problems. When two people try to book the last seat, the database checks availability and deducts the seat in one operation. If saving the booking fails after that, the transaction puts the seat back. Seeing both cases tested made the reason for each step clearer to me.
+
+The [prompts folder](prompts/) contains the conversation through packaging and the original attachments. The [Git bundle](https://drive.google.com/file/d/1jMpbBRy42_xoj_7Fa_nRGRlutz8uCTCJ/view?usp=sharing) preserves the original development commits with AI co-author credits.
 
 ## Scope
 
